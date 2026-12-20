@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{{ __('site.nav.services') }} - {{ __('site.brand.name') }}</title>
+    @include('components.seo-head')
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
@@ -44,6 +44,14 @@
         .services-main {
             min-height: 100svh;
             padding: calc(16px + env(safe-area-inset-top) + 72px) 16px calc(16px + env(safe-area-inset-bottom));
+        }
+
+        .services-intro {
+            max-width: 900px;
+            margin: 0 auto 20px;
+            font-size: 20px;
+            line-height: 1.4;
+            text-align: center;
         }
 
         .services-topbar {
@@ -684,6 +692,7 @@
         ])
         @include('components.computer.page-tabs', ['currentPage' => $currentPage])
 
+        <p class="services-intro">{{ __('seo.services_intro') }}</p>
         <section class="services-stack" aria-label="Services list">
             <button type="button" class="service-tile" aria-label="{{ $services[0]['aria_label'] }}" data-service-name="{{ $services[0]['name'] }}" data-service-price="{{ $services[0]['price'] }}" data-service-text="{{ $services[0]['text'] }}" data-service-image="{{ asset('images/hairstrokes_after.png') }}" data-service-image-alt="{{ $services[0]['alt'] }}">
                 <img src="{{ asset('images/hairstrokes_after.png') }}" alt="{{ $services[0]['alt'] }}" loading="lazy">

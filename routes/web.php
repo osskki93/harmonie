@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Uri;
 
 $viewForDevice = static function (string $page): string {
     $device = request()->attributes->get('device', 'mobile');
@@ -24,19 +25,20 @@ Route::get('/location', function () use ($viewForDevice) {
     return view($viewForDevice('location'));
 })->name('location');
 
-Route::get('/sitemap.xml', function () {
-    $urls = [
-        route('home'),
-        route('services'),
-        route('about'),
-        route('location'),
-    ];
+Route::get('/robots.txt', function () {
+    return response("User-agent: *\nDisallow:\nSitemap: ".route('sitemap')."\n", 200, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+});
 
+Route::get('/sitemap.xml', function () {
     $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
-    foreach ($urls as $url) {
-        $xml .= '<url><loc>'.e($url).'</loc></url>';
+    foreach (['home', 'services', 'about', 'location'] as $page) {
+        foreach (['de', 'en', 'es', 'it'] as $locale) {
+            $xml .= '<url><loc>'.e(route($page, ['lang' => $locale])).'</loc></url>';
+        }
     }
 
     $xml .= '</urlset>';
@@ -49,5 +51,5 @@ Route::get('/language/{locale}', function (string $locale) {
 
     session(['locale' => $locale]);
 
-    return redirect()->back();
+    return redirect()->to((string) Uri::of(url()->previous())->withQuery(['lang' => $locale]));
 })->name('language.switch');

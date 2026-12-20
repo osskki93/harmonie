@@ -19,6 +19,11 @@ class SetLocale
         $supportedLocales = ['en', 'de', 'es', 'it'];
         $locale = session('locale', config('app.locale'));
 
+        if (in_array($request->query('lang'), $supportedLocales, true)) {
+            $locale = $request->query('lang');
+            session(['locale' => $locale]);
+        }
+
         if (! in_array($locale, $supportedLocales, true)) {
             $locale = config('app.fallback_locale', 'de');
         }
@@ -26,7 +31,10 @@ class SetLocale
         App::setLocale($locale);
         $request->attributes->set('device', $this->deviceFor($request));
 
-        return $next($request);
+        $response = $next($request);
+        $response->setVary('User-Agent', false);
+
+        return $response;
     }
 
     private function deviceFor(Request $request): string

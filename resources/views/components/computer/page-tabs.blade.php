@@ -52,10 +52,10 @@
 </style>
 
 <nav class="computer-page-tabs" data-computer-page-tabs aria-label="{{ __('site.mobile.menu_label') }}">
-    <button type="button" class="computer-page-tab{{ $currentPage === 'home' ? ' is-active' : '' }}" data-page-tab="home">{{ __('site.nav.home') }}</button>
-    <button type="button" class="computer-page-tab{{ $currentPage === 'services' ? ' is-active' : '' }}" data-page-tab="services">{{ __('site.nav.services') }}</button>
-    <button type="button" class="computer-page-tab{{ $currentPage === 'about' ? ' is-active' : '' }}" data-page-tab="about">{{ __('site.nav.about') }}</button>
-    <button type="button" class="computer-page-tab{{ $currentPage === 'location' ? ' is-active' : '' }}" data-page-tab="location">{{ __('site.nav.location') }}</button>
+    <a href="{{ route('home') }}" class="computer-page-tab{{ $currentPage === 'home' ? ' is-active' : '' }}" data-page-tab="home">{{ __('site.nav.home') }}</a>
+    <a href="{{ route('services') }}" class="computer-page-tab{{ $currentPage === 'services' ? ' is-active' : '' }}" data-page-tab="services">{{ __('site.nav.services') }}</a>
+    <a href="{{ route('about') }}" class="computer-page-tab{{ $currentPage === 'about' ? ' is-active' : '' }}" data-page-tab="about">{{ __('site.nav.about') }}</a>
+    <a href="{{ route('location') }}" class="computer-page-tab{{ $currentPage === 'location' ? ' is-active' : '' }}" data-page-tab="location">{{ __('site.nav.location') }}</a>
 </nav>
 
 <script>
@@ -85,7 +85,13 @@
         };
 
         tabs.querySelectorAll('[data-page-tab]').forEach((tab) => {
-            tab.addEventListener('click', () => setActiveTab(tab.dataset.pageTab));
+            tab.addEventListener('click', (event) => {
+                if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+                    && document.querySelector(`[data-page-panel="${tab.dataset.pageTab}"]`)) {
+                    event.preventDefault();
+                    setActiveTab(tab.dataset.pageTab);
+                }
+            });
         });
 
         window.setComputerPage = setActiveTab;
