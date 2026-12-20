@@ -15,6 +15,25 @@ class WebsitePagesTest extends TestCase
         $this->get(route('about'))->assertOk();
     }
 
+    public function test_booking_link_is_first_contact_action_on_each_device(): void
+    {
+        foreach (['iPhone', 'iPad', 'Desktop'] as $userAgent) {
+            foreach (['home', 'about', 'location'] as $page) {
+                $response = $this->withHeaders(['User-Agent' => $userAgent])
+                    ->withSession(['locale' => 'en'])
+                    ->get(route($page))
+                    ->assertOk()
+                    ->assertSeeInOrder([
+                        'href="https://trea.tw/sjDhPB5QS8cPzJVW9" aria-label="Book an appointment"',
+                        'href="https://wa.me/41772571313"',
+                        'href="https://instagram.com/mariallop__pmuzurich"',
+                    ], false);
+
+                $this->assertSame(3, substr_count($response->getContent(), 'class="contact-icon-btn"'));
+            }
+        }
+    }
+
     public function test_locale_switch_changes_language(): void
     {
         $this->withSession(['locale' => 'de_CH'])

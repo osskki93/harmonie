@@ -200,6 +200,7 @@ return [
         'service_navigation' => 'Behandlungsnavigation',
         'service_position' => 'Position der Behandlung :position',
         'contact_links' => 'Kontaktlinks',
+        'booking_label' => 'Termin vereinbaren',
         'whatsapp_label' => 'WhatsApp +41 (0) 77 257 13 13',
         'instagram_label' => 'Instagram',
         'email_label' => 'E-Mail',

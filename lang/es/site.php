@@ -84,6 +84,7 @@ return [
         'service_navigation' => 'Navegación de servicios',
         'service_position' => 'Posición del servicio :position',
         'contact_links' => 'Enlaces de contacto',
+        'booking_label' => 'Reservar una cita',
         'whatsapp_label' => 'WhatsApp +41 (0) 77 257 13 13',
         'instagram_label' => 'Instagram',
         'email_label' => 'Correo electrónico',

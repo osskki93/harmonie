@@ -200,6 +200,7 @@ return [
         'service_navigation' => 'Service navigation',
         'service_position' => 'Service position :position',
         'contact_links' => 'Contact links',
+        'booking_label' => 'Book an appointment',
         'whatsapp_label' => 'WhatsApp +41 (0) 77 257 13 13',
         'instagram_label' => 'Instagram',
         'email_label' => 'Email',
